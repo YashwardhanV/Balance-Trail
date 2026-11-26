@@ -2,7 +2,7 @@
 
 ## 0.3.0
 
-Two features, kept deliberately small: suggested pairs for ID typos, and gateway formats with an optional AI (Google Gemini) column-mapping suggestion. The scope limits are listed at the end; please keep them.
+Two features, kept deliberately small: suggested pairs for ID typos, and gateway formats with an optional AI (Google Gemini) column-mapping suggestion. What I chose not to build is listed at the end.
 
 ### Suggested pairs: "probably the same payment"
 
@@ -31,9 +31,9 @@ Two features, kept deliberately small: suggested pairs for ID typos, and gateway
 - Database: Flyway `V4__pair_suggestions_and_gateway_formats.sql`.
 - Tests: 82 backend tests (was 45) plus the key-gated Gemini eval, and 9 frontend tests (was 6).
 
-### Deliberately not built (keep it this way)
+### Deliberately not built
 
-One-to-many matching (subset-sum), fee netting, currency symbols or thousands separators in amounts, Excel files, auto-applying an AI mapping, learning from corrections, several AI providers. Each is a project of its own and would take this past a focused, explainable codebase.
+One-to-many matching (subset-sum), fee netting, currency symbols or thousands separators in amounts, Excel files, auto-applying an AI mapping, learning from corrections, several AI providers. Each is a project of its own, and I wanted to keep the codebase focused.
 
 ### Not verified in this release
 
