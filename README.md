@@ -6,6 +6,8 @@ An analyst keeps the ledger current by uploading a ledger CSV, then uploads a ga
 
 Gateway files that don't use the standard 4 columns (other column names, extra columns, dates like `09/07/2026`) are read through a saved **gateway format**. The app suggests the mapping from one sample file: header-name rules first, and Google Gemini only for the columns the rules can't place. An analyst always reviews it before it's saved.
 
+**Live demo:** [balance-trail.vercel.app](https://balance-trail.vercel.app) (first load can take ~15s while the backend wakes up)
+
 Built by **Yashwardhan Verma** · [GitHub](https://github.com/YashwardhanV) · [LinkedIn](https://www.linkedin.com/in/yashwardhanv)
 
 **Stack:** Java 21, Spring Boot 3.5, Spring Batch, Spring Data JPA, Spring Security, PostgreSQL 17, Flyway, React 19, TypeScript, Tailwind CSS, Docker Compose, GitHub Actions.
