@@ -7,8 +7,8 @@ export function BrandMark({ compact = false, inverse = false }: BrandMarkProps) 
   return (
     <div className="flex items-center gap-3">
       <span
-        className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl shadow-sm ${
-          inverse ? 'bg-white text-slate-950' : 'bg-slate-950 text-white'
+        className={`grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[9px] ${
+          inverse ? 'bg-sidebar-raised text-white' : 'bg-sidebar text-white'
         }`}
         aria-hidden="true"
       >
@@ -23,10 +23,10 @@ export function BrandMark({ compact = false, inverse = false }: BrandMarkProps) 
       </span>
       {!compact ? (
         <span>
-          <span className={`block text-base font-extrabold tracking-tight ${inverse ? 'text-white' : 'text-slate-950'}`}>
+          <span className={`block text-lg font-semibold leading-tight tracking-[-0.01em] ${inverse ? 'text-white' : 'text-slate-950'}`}>
             BalanceTrail
           </span>
-          <span className={`block text-[11px] font-medium tracking-wide ${inverse ? 'text-slate-400' : 'text-slate-500'}`}>
+          <span className={`block text-xs ${inverse ? 'text-slate-400' : 'text-slate-600'}`}>
             Reconciliation workspace
           </span>
         </span>

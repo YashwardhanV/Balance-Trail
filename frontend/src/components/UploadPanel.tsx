@@ -14,6 +14,7 @@ function formatFileSize(bytes: number) {
   return `${(bytes / 1024).toFixed(bytes >= 1024 * 10 ? 0 : 1)} KB`
 }
 
+/** The dark card: start a new run from a gateway CSV. */
 export function UploadPanel({ busy, formats, formatId, onFormatChange, onUpload }: UploadPanelProps) {
   const [selected, setSelected] = useState<File | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -30,72 +31,49 @@ export function UploadPanel({ busy, formats, formatId, onFormatChange, onUpload 
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="grid lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="border-b border-slate-200 bg-slate-950 px-6 py-6 text-white lg:border-b-0 lg:border-r lg:px-7">
-          <div className="flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-teal-400/15 text-teal-300" aria-hidden="true">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M12 16V4m0 0L8 8m4-4 4 4" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" strokeLinecap="round" />
-              </svg>
-            </span>
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-teal-300">Start a new run</p>
-              <h2 className="mt-0.5 text-lg font-bold tracking-tight">Import gateway records</h2>
-            </div>
-          </div>
-          <p className="mt-4 text-sm leading-6 text-slate-300">
-            Upload a gateway CSV and compare it with the current ledger, in both directions. An identical file reopens its earlier run unless the ledger has changed or that run failed.
-          </p>
-        </div>
-
-        <div className="flex flex-col justify-between gap-4 px-6 py-6 sm:flex-row sm:items-center lg:px-7">
-          <label className="group flex min-w-0 flex-1 cursor-pointer items-center gap-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 transition hover:border-teal-600 hover:bg-teal-50/40">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-xs font-extrabold text-slate-500 group-hover:text-teal-700" aria-hidden="true">
-              CSV
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-bold text-slate-800">
-                {selected?.name ?? 'Choose a CSV file'}
-              </span>
-              <span className="mt-0.5 block text-xs text-slate-500">
-                {selected ? `${formatFileSize(selected.size)} selected` : 'Use the documented gateway CSV columns'}
-              </span>
-            </span>
-            <input
-              ref={inputRef}
-              className="sr-only"
-              type="file"
-              accept=".csv,text/csv"
-              onChange={selectFile}
-            />
-          </label>
-          <label className="shrink-0 text-xs font-bold text-slate-600">
-            File layout
-            <select
-              className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-normal text-slate-800"
-              value={formatId ?? ''}
-              onChange={(event) => onFormatChange(event.target.value ? Number(event.target.value) : null)}
-            >
-              <option value="">Standard (4 columns)</option>
-              {formats.map((format) => (
-                <option key={format.id} value={format.id}>
-                  {format.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            className="shrink-0 rounded-xl bg-teal-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
-            type="button"
-            disabled={!selected || busy}
-            onClick={upload}
-          >
-            {busy ? 'Starting...' : 'Start reconciliation'}
-          </button>
-        </div>
+    <section className="flex min-w-0 flex-col gap-4 rounded-xl bg-sidebar p-6 text-white" aria-labelledby="upload-heading">
+      <div>
+        <h2 id="upload-heading" className="text-lg font-semibold">Start a run</h2>
+        <p className="mt-1 text-sm leading-6 text-slate-300">
+          Compare a gateway CSV with the current ledger, in both directions. An identical file reopens its earlier run
+          unless the ledger has changed or that run failed.
+        </p>
       </div>
+
+      <label className="flex min-w-0 cursor-pointer items-center gap-3 rounded-lg border border-dashed border-white/25 px-4 py-3 transition-colors hover:border-teal-300">
+        <span className="min-w-0">
+          <span className="block truncate font-mono text-sm">{selected?.name ?? 'Choose a CSV file'}</span>
+          <span className="mt-0.5 block text-xs text-slate-400">
+            {selected ? `${formatFileSize(selected.size)} selected` : 'Uses the layout picked below'}
+          </span>
+        </span>
+        <input ref={inputRef} className="sr-only" type="file" accept=".csv,text/csv" onChange={selectFile} />
+      </label>
+
+      <label className="text-sm text-slate-300">
+        File layout
+        <select
+          className="mt-1.5 block h-10 w-full rounded-lg border border-white/15 bg-sidebar-raised px-3 text-sm text-white"
+          value={formatId ?? ''}
+          onChange={(event) => onFormatChange(event.target.value ? Number(event.target.value) : null)}
+        >
+          <option value="">Standard (4 columns)</option>
+          {formats.map((format) => (
+            <option key={format.id} value={format.id}>
+              {format.name}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <button
+        className="mt-auto h-10 self-start rounded-lg bg-teal-300 px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-teal-200 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-slate-400"
+        type="button"
+        disabled={!selected || busy}
+        onClick={upload}
+      >
+        {busy ? 'Starting...' : 'Start reconciliation'}
+      </button>
     </section>
   )
 }

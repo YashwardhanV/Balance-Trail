@@ -40,23 +40,22 @@ export function LedgerPanel({ imports, busy, onUpload, loadErrors }: LedgerPanel
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-col gap-4 border-b border-slate-200 px-6 py-5 lg:flex-row lg:items-center lg:justify-between">
+    <section id="ledger" className="min-w-0 scroll-mt-6 overflow-hidden rounded-xl border border-line bg-white">
+      <div className="flex flex-col gap-4 border-b border-line px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-indigo-700">Company books</p>
-          <h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-950">Ledger</h2>
+          <h2 className="text-base font-semibold">Ledger</h2>
           <p className="mt-1 max-w-xl text-sm text-slate-500">
             Columns: transaction_id, account_number, amount, transaction_date, description. New IDs are
             added and existing IDs are updated. Shared by all analysts.
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="flex min-w-0 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-sm transition hover:border-indigo-500">
+          <label className="flex min-w-0 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-sm transition hover:border-teal-600">
             <span className="truncate font-bold text-slate-800">{selected?.name ?? 'Choose ledger CSV'}</span>
             <input ref={inputRef} className="sr-only" type="file" accept=".csv,text/csv" onChange={selectFile} />
           </label>
           <button
-            className="shrink-0 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="shrink-0 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:bg-slate-300"
             type="button"
             disabled={!selected || busy}
             onClick={upload}
@@ -67,11 +66,11 @@ export function LedgerPanel({ imports, busy, onUpload, loadErrors }: LedgerPanel
       </div>
 
       {imports.length === 0 ? (
-        <p className="px-6 py-5 text-sm text-slate-500">
+        <p className="px-5 py-4 text-sm text-slate-500">
           No ledger imports yet. Runs are compared with the seeded demo ledger.
         </p>
       ) : (
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y divide-line-soft">
           {imports.map((item) => (
             <li key={item.id} className="px-6 py-3 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -91,7 +90,7 @@ export function LedgerPanel({ imports, busy, onUpload, loadErrors }: LedgerPanel
                   ) : null}
                   {item.invalidCount > 0 ? (
                     <button
-                      className="text-xs font-bold text-indigo-700 underline-offset-4 hover:underline"
+                      className="text-xs font-bold text-teal-700 underline-offset-4 hover:underline"
                       type="button"
                       onClick={() => toggleErrors(item)}
                     >

@@ -44,3 +44,28 @@ export function formatProblems(form: FormatForm): string[] {
   if (!form.dateFormat) problems.push('Pick the date format')
   return problems
 }
+
+/** Share of file lines that matched the ledger on amount, account and date, as a percentage. */
+export function matchRate(run: ReconciliationRun): number {
+  return run.totalCount === 0 ? 0 : (run.matchedCount / run.totalCount) * 100
+}
+
+export interface ExceptionGroup {
+  key: 'mismatched' | 'missingInLedger' | 'missingInFile' | 'invalid'
+  label: string
+  count: number
+}
+
+/** issueCount split into the four groups the summary bar shows; the counts add up to issueCount. */
+export function exceptionBreakdown(run: ReconciliationRun): ExceptionGroup[] {
+  return [
+    {
+      key: 'mismatched',
+      label: 'Mismatched',
+      count: run.amountMismatchCount + run.accountMismatchCount + run.dateMismatchCount,
+    },
+    { key: 'missingInLedger', label: 'Missing in ledger', count: run.missingCount },
+    { key: 'missingInFile', label: 'Missing in file', count: run.missingInGatewayCount },
+    { key: 'invalid', label: 'Invalid or duplicate', count: run.invalidCount + run.duplicateCount },
+  ]
+}

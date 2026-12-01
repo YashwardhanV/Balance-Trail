@@ -38,9 +38,9 @@ export default function App() {
 
   if (!auth && autoSignIn) {
     return (
-      <main className="login-canvas grid min-h-screen place-items-center px-4 text-center">
+      <main className="grid min-h-screen place-items-center bg-ground px-4 text-center">
         <div>
-          <p className="text-lg font-bold text-slate-900">Opening the BalanceTrail demo...</p>
+          <p className="text-lg font-semibold text-slate-900">Opening the BalanceTrail demo...</p>
           <p className="mt-2 text-sm text-slate-600">The server sleeps when idle, so the first load can take about 15 seconds.</p>
         </div>
       </main>
