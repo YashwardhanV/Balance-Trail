@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api } from './api'
 import { Dashboard } from './Dashboard'
 import { LoginPage } from './components/LoginPage'
+import { demoCredentials } from './demo'
 import type { Credentials, CurrentUser } from './types'
 
 interface AuthState {
@@ -13,6 +14,8 @@ export default function App() {
   const [auth, setAuth] = useState<AuthState | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Public demo: sign in automatically; fall back to the form if that fails.
+  const [autoSignIn, setAutoSignIn] = useState(demoCredentials !== null)
 
   async function login(credentials: Credentials) {
     setBusy(true)
@@ -25,6 +28,23 @@ export default function App() {
     } finally {
       setBusy(false)
     }
+  }
+
+  useEffect(() => {
+    if (demoCredentials) {
+      void login(demoCredentials).finally(() => setAutoSignIn(false))
+    }
+  }, [])
+
+  if (!auth && autoSignIn) {
+    return (
+      <main className="login-canvas grid min-h-screen place-items-center px-4 text-center">
+        <div>
+          <p className="text-lg font-bold text-slate-900">Opening the BalanceTrail demo...</p>
+          <p className="mt-2 text-sm text-slate-600">The server sleeps when idle, so the first load can take about 15 seconds.</p>
+        </div>
+      </main>
+    )
   }
 
   if (!auth) {

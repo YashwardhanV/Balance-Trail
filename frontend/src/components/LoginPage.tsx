@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import type { Credentials } from '../types'
 import { BrandMark } from './BrandMark'
+import { demoCredentials } from '../demo'
 
 interface LoginPageProps {
   busy: boolean
@@ -9,8 +10,8 @@ interface LoginPageProps {
 }
 
 export function LoginPage({ busy, error, onLogin }: LoginPageProps) {
-  const [username, setUsername] = useState('analyst')
-  const [password, setPassword] = useState('change-me-now')
+  const [username, setUsername] = useState(demoCredentials?.username ?? 'analyst')
+  const [password, setPassword] = useState(demoCredentials?.password ?? 'change-me-now')
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -90,7 +91,9 @@ export function LoginPage({ busy, error, onLogin }: LoginPageProps) {
               </button>
             </form>
             <p className="mt-7 text-xs leading-5 text-slate-500">
-              Demo access is intended for local development. Change the default password before sharing a deployment.
+              {demoCredentials
+                ? `Public demo login: ${demoCredentials.username} / ${demoCredentials.password}`
+                : 'Demo access is intended for local development. Change the default password before sharing a deployment.'}
             </p>
           </div>
         </div>
