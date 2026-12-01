@@ -85,18 +85,17 @@ export function FormatPanel({ onSuggest, onSave }: FormatPanelProps) {
     : []
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
+    <section id="formats" className="min-w-0 scroll-mt-6 overflow-hidden rounded-xl border border-line bg-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-700">Other file layouts</p>
-          <h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-950">Gateway formats</h2>
+          <h2 className="text-base font-semibold">Gateway formats</h2>
           <p className="mt-1 max-w-2xl text-sm text-slate-500">
             For exports with different column names, extra columns or dates like 09/07/2026. Upload one sample, check
             the mapping, save it once, then pick it when you upload that gateway's files.
           </p>
         </div>
         <button
-          className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:border-cyan-600 hover:text-cyan-700"
+          className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:border-teal-600 hover:text-teal-700"
           type="button"
           onClick={() => setOpen(!open)}
         >
@@ -105,8 +104,8 @@ export function FormatPanel({ onSuggest, onSave }: FormatPanelProps) {
       </div>
 
       {open ? (
-        <div className="space-y-4 border-t border-slate-200 px-6 py-5 text-sm">
-          <label className="flex w-fit cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 transition hover:border-cyan-600">
+        <div className="space-y-4 border-t border-line px-5 py-4 text-sm">
+          <label className="flex w-fit cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 transition hover:border-teal-600">
             <span className="font-bold text-slate-800">{busy && !form ? 'Reading sample...' : 'Choose a sample CSV'}</span>
             <input ref={inputRef} className="sr-only" type="file" accept=".csv,text/csv" onChange={pickSample} disabled={busy} />
           </label>
@@ -179,7 +178,7 @@ export function FormatPanel({ onSuggest, onSave }: FormatPanelProps) {
                 </label>
               </div>
 
-              <button className="text-xs font-bold text-cyan-700 underline-offset-4 hover:underline" type="button" onClick={() => setShowSent(!showSent)}>
+              <button className="text-xs font-bold text-teal-700 underline-offset-4 hover:underline" type="button" onClick={() => setShowSent(!showSent)}>
                 {showSent ? 'Hide' : 'Show'} what an AI service would see
               </button>
               {showSent ? (
@@ -190,7 +189,7 @@ export function FormatPanel({ onSuggest, onSave }: FormatPanelProps) {
 
               <div className="flex flex-wrap items-center gap-3">
                 <button
-                  className="rounded-xl bg-cyan-700 px-4 py-2.5 font-bold text-white transition hover:bg-cyan-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+                  className="rounded-lg bg-teal-700 px-4 py-2.5 font-bold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                   type="button"
                   disabled={busy || problems.length > 0}
                   onClick={save}

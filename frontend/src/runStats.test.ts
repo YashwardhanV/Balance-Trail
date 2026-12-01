@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { displayId, formatProblems, issueCount, sourceLabel } from './runStats'
+import { displayId, exceptionBreakdown, formatProblems, issueCount, matchRate, sourceLabel } from './runStats'
 import type { Discrepancy, ReconciliationRun } from './types'
 
 const run = {
@@ -22,6 +22,19 @@ const ledgerOnly = {
 describe('issueCount', () => {
   it('counts every non-matched outcome, including ledger-only rows', () => {
     expect(issueCount(run)).toBe(1 + 2 + 3 + 4 + 5 + 6 + 7)
+  })
+})
+
+describe('run summary', () => {
+  it('splits every issue into the four summary groups without losing any', () => {
+    const groups = exceptionBreakdown(run)
+    expect(groups.map((group) => group.count)).toEqual([1 + 2 + 3, 4, 5, 6 + 7])
+    expect(groups.reduce((sum, group) => sum + group.count, 0)).toBe(issueCount(run))
+  })
+
+  it('reports the match rate against file lines, and 0 for an empty file', () => {
+    expect(matchRate({ ...run, totalCount: 125 })).toBe(80)
+    expect(matchRate({ ...run, totalCount: 0 })).toBe(0)
   })
 })
 
